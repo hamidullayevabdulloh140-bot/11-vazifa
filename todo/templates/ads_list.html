@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>📱 Elonlar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+      color: #e2e8f0;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: #f472b6;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header a {
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      padding: 10px 20px;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+    }
+
+    .add-form {
+      width:70%;
+      margin: auto;
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .add-form input[type="text"],
+    .add-form textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* Fayl tanlash dizayni */
+    .file-input-container {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .file-input {
+      width: 100%;
+      height: 45px;
+      opacity: 0;
+      cursor: pointer;
+      position: absolute;
+      z-index: 2;
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 45px;
+      width: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      gap: 8px;
+    }
+
+    .file-label:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.4);
+    }
+
+    .file-name {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .add-form button {
+      width: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border: none;
+      padding: 14px;
+      color: white;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-form button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    }
+
+    /* --- Elon kartalari --- */
+    .ads {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      color: #f472b6;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .edit {
+      background: #3b82f6;
+    }
+
+    .delete {
+      background: #ef4444;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+
+    /* --- Footer --- */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 20px 0;
+      border-top: 1px solid #334155;
+      color: #94a3b8;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 22px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f472b6;
+      transform: scale(1.2);
+    }
+
+  </style>
+  <script src="https://kit.fontawesome.com/a2b5c6e6b7.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <h1>📱 Elonlar</h1>
+  <a href="#">+ E'lon qo‘shish</a>
+</header>
+
+<form method="POST" enctype="multipart/form-data" class="add-form">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="Sarlavha" required>
+  <textarea name="desc" placeholder="Tavsif..." required></textarea>
+
+  <div class="file-input-container">
+    <input type="file" id="file" name="image" class="file-input" onchange="updateFileName()">
+    <label for="file" class="file-label"><i class="fa-solid fa-upload"></i> Fayl tanlash</label>
+    <div id="file-name" class="file-name">Fayl tanlanmagan</div>
+  </div>
+
+  <button type="submit">E'lon qo‘shish</button>
+</form>
+
+<div class="ads">
+  {% for ad in ads %}
+  <div class="card">
+    <img src="{{ ad.image.url }}" alt="{{ ad.title }}">
+    <div class="card-content">
+      <h3>{{ ad.title }}</h3>
+      <p>{{ ad.desc|truncatechars:100 }}</p>
+      <div class="actions">
+        <a href="{% url 'ads_update' ad.id %}" class="btn edit">Tahrirlash</a>
+        <a href="{% url 'ads_delete' ad.id %}" class="btn delete">O‘chirish</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Hozircha e'lonlar yo‘q.</p>
+  {% endfor %}
+</div>
+
+<footer>
+  <p>© 2025 Elonlar platformasi — Barcha huquqlar himoyalangan.</p>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-telegram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-github"></i></a>
+  </div>
+</footer>
+
+<script>
+  function updateFileName() {
+    const fileInput = document.getElementById("file");
+    const fileName = document.getElementById("file-name");
+    fileName.textContent = fileInput.files.length
+      ? fileInput.files[0].name
+      : "Fayl tanlanmagan";
+  }
+</script>
+
+</body>
+</html>
